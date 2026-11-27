@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "description": "Format rules and lookup tables for Indian tax / business identifiers.",
+    "source": "Income Tax Dept PAN/TAN structure (incometaxindia.gov.in); GSTN GSTIN structure (gst.gov.in, Rule 10 CGST Rules); Udyam Registration (udyamregistration.gov.in); RBI IFSC format (rbi.org.in); India Post PIN code zones (indiapost.gov.in)",
+    "last_verified": "2026-11-27"
+  },
+  "patterns": {
+    "GSTIN": "^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$",
+    "PAN": "^[A-Z]{3}[ABCFGHJLPT][A-Z][0-9]{4}[A-Z]$",
+    "TAN": "^[A-Z]{4}[0-9]{5}[A-Z]$",
+    "UDYAM": "^UDYAM-[A-Z]{2}-[0-9]{2}-[0-9]{7}$",
+    "IFSC": "^[A-Z]{4}0[A-Z0-9]{6}$",
+    "PINCODE": "^[1-9][0-9]{5}$"
+  },
+  "gstin_patterns": {
+    "_source": "GSTN GSTIN structure (Rule 10 & 12 CGST Rules); TDS/TCS registration under Sec 51/52 (Form GST REG-07); UIN for UN bodies/embassies (Rule 17, REG-13); NRTP (REG-09); OIDAR (REG-10). Special formats reconstructed from published sample numbers - VERIFY.",
+    "_last_verified": "2026-11-27",
+    "regular": {"name": "Regular taxpayer", "pattern": "^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$"},
+    "tds": {"name": "TDS deductor (Sec 51)", "pattern": "^[0-9]{2}[A-Z]{4}[0-9]{5}[A-Z][1-9A-Z]D[0-9A-Z]$"},
+    "tcs": {"name": "TCS collector / e-commerce operator (Sec 52)", "pattern": "^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]C[0-9A-Z]$"},
+    "uin": {"name": "UN body / embassy (UIN)", "pattern": "^[0-9]{2}[0-9]{2}[A-Z]{3}[0-9]{5}UN[0-9A-Z]$"},
+    "nrtp": {"name": "Non-resident taxable person", "pattern": "^[0-9]{2}[0-9]{2}[A-Z]{3}[0-9]{5}NR[0-9A-Z]$"},
+    "oidar": {"name": "OIDAR service provider", "pattern": "^[0-9]{2}[0-9]{2}[A-Z]{3}[0-9]{5}OS[0-9A-Z]$"}
+  },
+  "gstin_charset":"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "pan_holder_types": {
+    "P": "Individual",
+    "C": "Company",
+    "H": "Hindu Undivided Family (HUF)",
+    "F": "Firm / Limited Liability Partnership",
+    "A": "Association of Persons (AOP)",
+    "T": "Trust",
+    "B": "Body of Individuals (BOI)",
+    "L": "Local Authority",
+    "J": "Artificial Juridical Person",
+    "G": "Government"
+  },
+  "pincode_regions": {
+    "1": "Delhi, Haryana, Punjab, Himachal Pradesh, Jammu & Kashmir, Ladakh, Chandigarh",
+    "2": "Uttar Pradesh, Uttarakhand",
+    "3": "Rajasthan, Gujarat, Dadra & Nagar Haveli and Daman & Diu",
+    "4": "Maharashtra, Madhya Pradesh, Chhattisgarh, Goa",
+    "5": "Andhra Pradesh, Telangana, Karnataka",
+    "6": "Tamil Nadu, Kerala, Puducherry, Lakshadweep",
+    "7": "West Bengal, Odisha, North-Eastern states, Sikkim, Andaman & Nicobar",
+    "8": "Bihar, Jharkhand",
+    "9": "Army Postal Service / Field Post Office"
+  }
+}

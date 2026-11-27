@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indian-tax-ids"
+version = "0.1.0"
+description = "Validate and parse Indian GSTIN, PAN, TAN, Udyam, IFSC and PIN codes (with GSTIN check digit)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Himanshu Dhyani" }]
+keywords = ["gstin", "pan", "tan", "ifsc", "udyam", "india", "gst", "validation", "tax"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Intended Audience :: Developers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.0"]
+dev = ["pytest>=7", "openpyxl>=3.0"]
+
+[project.scripts]
+indian-tax-ids = "indian_tax_ids.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Rihu20/indian-tax-ids"
+Issues = "https://github.com/Rihu20/indian-tax-ids/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+indian_tax_ids = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
